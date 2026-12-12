@@ -1,0 +1,15 @@
+services:
+  velomarket:
+    build: .
+    image: velomarket-bike-sales:v1.0.0
+    ports:
+      - "127.0.0.1:5001:3000"
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('node:http').get('http://127.0.0.1:3000/api/stats', r => { r.resume(); r.on('end', () => { process.exitCode = r.statusCode === 200 ? 0 : 1; }); }).on('error', () => { process.exitCode = 1; });"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s

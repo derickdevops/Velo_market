@@ -11,30 +11,32 @@ It includes:
 - Bike request form saved in server memory
 - Dockerfile deployment
 
-## Build The Docker Image
+## Run With Docker Compose
 
 ```bash
-docker build -t velomarket-bike-sales:v1.0.0 .
-```
-
-## Run With Docker
-
-```bash
-docker run -d --name velomarket-bike-sales -p 8080:3000 velomarket-bike-sales:v1.0.0
+docker compose up --build -d
 ```
 
 Open:
 
-```text
-http://localhost:8080
+```bash
+http://127.0.0.1:5001
 ```
 
-## Stop
+Check container status and logs:
 
 ```bash
-docker stop velomarket-bike-sales
-docker rm velomarket-bike-sales
+docker compose ps
+docker compose logs
 ```
+
+Stop the container:
+
+```bash
+docker compose down
+```
+
+Docker Compose binds the app to localhost on port `5001` and forwards traffic to port `3000` inside the container. Advisor inquiries are stored in server memory and are lost when the container restarts or is replaced.
 
 ## Run Without Docker
 
@@ -53,6 +55,8 @@ http://localhost:3000
 ```text
 .
 ├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
 ├── package.json
 ├── server.js
 └── public
